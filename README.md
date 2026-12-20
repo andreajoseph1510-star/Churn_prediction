@@ -80,7 +80,6 @@ Future Improvements:
 
 Improve model accuracy with advanced algorithms
 Add real-time customer data integration
-Deploy on cloud (AWS / Render / Streamlit Cloud)
 Expand AI assistant capabilities
 
 Author:
