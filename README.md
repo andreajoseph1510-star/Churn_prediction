@@ -1,57 +1,83 @@
-Overview:
+# 📡 SenseChurn: Telecom Customer Churn Predictor
 
-SenseChurn is an end-to-end machine learning application designed to predict customer churn in the telecom industry.
-It provides risk classification (High / Medium / Low) along with interactive insights to help businesses improve customer retention strategies.
-The project goes beyond model building by delivering a complete, user-friendly web application with dashboards, AI assistance, and secure authentication.
+SenseChurn predicts whether a telecom customer is likely to leave, explains **why** using SHAP, and suggests retention actions with the help of the Gemini API.
 
-Problem Statement:
+**Live demo:** [ADD YOUR HUGGING FACE SPACE LINK HERE]
 
-Telecom companies often lose customers without early warning signs.
-This project aims to:
-Predict customers likely to churn
-Understand key factors influencing churn
-Provide actionable retention insights
+![SenseChurn screenshot](ADD_SCREENSHOT.png)
 
-Tech Stack:
+## What it does
 
-Python
-Streamlit (Web Application Framework)
-Plotly (Interactive Data Visualization)
-XGBoost (Machine Learning Model)
-SMOTE (imblearn) (Handling class imbalance)
-Pandas (Data manipulation)
-NumPy (Numerical computing)
+- **Predict:** enter a customer's details and get a churn probability with a risk band (Low, Medium, High).
+- **Explain:** a SHAP chart shows which features pushed this customer's risk up or down.
+- **Insights:** a dashboard of churn patterns by contract type, internet service, payment method, tenure and more.
+- **AI Assistant:** Gemini gives retention advice for the customer and answers follow-up questions.
+- **Login:** Firebase authentication protects access to the app.
 
-Key Features:
+## How it works
 
-Customer churn prediction (High / Medium / Low risk)
-Interactive dashboards using Plotly
-Customer behavior trend analysis
-AI-powered retention strategy assistant
-Downloadable customer reports
-Secure login system using Firebase authentication
+1. Data preprocessing: cleaning, label encoding of categorical features, scaling.
+2. Class imbalance: the dataset is imbalanced, so **SMOTE is applied on the training set only, after the train/test split**, to avoid data leakage.
+3. Model: XGBoost classifier, saved with the encoders and scaler in `artifacts.pkl`.
+4. The Streamlit app loads the saved artifacts once and runs predictions directly.
+5. SHAP (TreeExplainer) explains each individual prediction.
 
-What I Learned:
+## Risk bands
 
-Applying machine learning to real-world business problems
-Building interactive dashboards using Streamlit
-Data visualization and storytelling using Plotly
-Integrating AI features into applications
-Designing and developing full end-to-end ML products
+| Churn probability | Risk | Suggested action |
+|---|---|---|
+| 70% and above | High | Personal call, long-term contract offer |
+| 40% to 70% | Medium | Survey, small discount |
+| Below 40% | Low | Stable customer, upsell |
 
-How to run:
-##  How to Run the Project Locally
+## Model performance
 
-###  Clone the repository
-git clone https://github.com/andreajoseph1510-star/Churn_prediction.git
-cd Churn_prediction_app
+Evaluated on a held-out test set with the original class distribution.
 
-###  Install dependencies
+| Metric | Score |
+|---|---|
+| ROC-AUC | ADD |
+| Recall (churn class) | ADD |
+| Precision (churn class) | ADD |
+| PR-AUC | ADD |
+
+Accuracy alone is misleading on imbalanced data, so recall and precision are tracked for the churn class.
+
+## Tech stack
+
+Python, XGBoost, SHAP, SMOTE (imbalanced-learn), scikit-learn, pandas, Streamlit, Plotly, Firebase Authentication, Gemini API. Deployed on Hugging Face Spaces.
+
+## Run locally
+
+```bash
+git clone https://github.com/andreajoseph1510-star/ADD-REPO-NAME.git
+cd ADD-REPO-NAME
 pip install -r requirements.txt
+```
 
-### Run the Streamlit app
+Create a `.env` file (or set environment variables) with your keys:
+
+```
+GEMINI_API_KEY=your_key_here
+```
+
+Add your Firebase configuration as used in `login.py`, then run:
+
+```bash
 streamlit run app.py
+```
 
+## Known limitations
+
+- The Gemini features need an API key and are limited by the free-tier quota. When the quota runs out, AI advice may be unavailable while predictions still work.
+- Trained on the public Telco Customer Churn dataset, so results may not transfer to other telecom data.
+
+## Dataset
+
+Telco Customer Churn dataset (`telco_churn.csv`).
+
+
+[GitHub](https://github.com/andreajoseph1510-star) · [LinkedIn](https://linkedin.com/in/andrea-maria-joseph-0a5b6439a)
 Project Preview:
 <img width="1883" height="831" alt="Screenshot 2026-04-12 112655" src="https://github.com/user-attachments/assets/da94a305-4b8b-439c-a14f-29174c4ec48b" />
 login page <img width="1894" height="835" alt="Screenshot 2026-04-12 114934" src="https://github.com/user-attachments/assets/48c41f45-74c4-4876-8d65-a12e3087a53d" />
