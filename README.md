@@ -2,9 +2,6 @@
 
 SenseChurn predicts whether a telecom customer is likely to leave, explains **why** using SHAP, and suggests retention actions with the help of the Gemini API.
 
-**Live demo:** [ADD YOUR HUGGING FACE SPACE LINK HERE]
-
-![SenseChurn screenshot](ADD_SCREENSHOT.png)
 
 ## What it does
 
