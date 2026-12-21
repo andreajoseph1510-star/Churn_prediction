@@ -314,7 +314,7 @@ with tab1:
         st.divider()
 
         # ── Risk Badge ────────────────────────────────────────
-        col1, col2, col3 = st.columns(3)
+        col1, col2 = st.columns(2)
         with col1:
             st.metric("Churn Probability", f"{prob*100:.1f}%")
         with col2:
@@ -324,9 +324,7 @@ with tab1:
                 st.warning("🟡 MEDIUM RISK — Monitor Closely")
             else:
                 st.success("🟢 LOW RISK — Likely to Stay")
-        with col3:
-            st.metric("Prediction", "Will Churn" if pred == 1 else "Will Stay")
-
+       
         st.divider()
 
        
